@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="immagini/logoA.png" type="image/x-icon" />
+    <title>AFSE Marvel</title>
+    <script type="text/javascript" src="script_gen.js"></script>
+    <link rel="stylesheet" href="ccs/styles2.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+        <style>
+        body {
+            background: url("immagini/sfondolog-reg.jpeg");
+            background-size: cover;
+        }
+
+         .cont {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 5%;
+        }
+
+        .cont_Img {
+    width: 200px;
+    height: 320px;
+    margin: 0 40px;
+    border-radius: 15px; 
+    transition-duration: 350ms;
+    position: relative;
+}
+
+.cont_Img:hover {
+    width: 240px;
+    height: 380px;
+    transition-duration: 350ms;
+    cursor: pointer;
+    transform: rotate(-5deg) translateX(10px);
+}
+
+.cont_Img:before,
+.cont_Img:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    background: transparent;
+    pointer-events: none;
+    transition: transform 350ms;
+}
+
+.cont_Img:before {
+    left: -10px;
+}
+
+.cont_Img:after {
+    right: -10px;
+}
+
+.cont_Img:hover:before {
+    transform: translateX(-10px);
+}
+
+.cont_Img:hover:after {
+    transform: translateX(10px);
+}
+ 
+
+
+       
+     
+   
+     </style>
+       
+  
+</head>
+
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+        crossorigin="anonymous"></script>
+
+<!-- navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: black;">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="album.html">
+                    <img src="immagini/logopage.png" alt="Logo" height="43" style="mix-blend-mode:inherit;">
+                </a>
+        
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+        
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link " aria-current="page" href="album.html">
+                                <i class="fas fa-book"></i> ALBUM
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="carte.html">
+                                <i class="fas fa-clone"></i> CARTE
+                            </a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="shop.html">
+                                <i class="fas fa-shopping-cart"></i> SHOP
+                            </a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="scambi.html">
+                                <i class="fas fa-exchange-alt"></i> SCAMBI
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link d-sm-flex align-items-sm-center dropdown-toggle" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="immagini/logo_user.png" class="rounded-circle" height="35" loading="lazy" alt="User">
+                                <strong class="d-none d-sm-block ms-1 text-white" id="userNav"></strong>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="account.html">Account</a></li>
+                                <li><a class="dropdown-item" href="index.html" style="color: red;" onclick="sessionStorage.clear('loggedUser')">Esci</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        
+        
+    <!-- pulsanti per acquistare crediti -->
+    <div id="subnav">
+        <div class="row" style="margin-top: 1%;margin-left: 2%;margin-right: 2%;">
+          
+            <div class="col-4 col-xxl-1 text-end">
+                <button type="button" id="credit_Button" title="1 credito = 1 pacchetto"
+                    style="height: 38px; width: 90px; border-radius: 15%; background-color: #2C3E50; 
+                    border: 3px solid #2C3E50; color: white; ">
+                    <span style="font-size: 20px; font-weight: 700;" id="credit"></span>
+                    <i class="bi bi-cash-stack" style="font-size: 20px; color: #4CAF50; "></i>
+                </button>
+
+                
+            </div>
+            
+        
+            <div class="col-4 col-xxl-10 text-center">
+                <h3 style="color: rgb(0, 0, 0);">Benvenuto nello Shop </h3>
+            </div>
+
+            <div class="col-4 col-xxl-1">
+                <button class="button-64" type="button" id="shop_Card" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                    style="background-color: #2C3E50; 
+                        border: 2px solid #1F2C36; 
+                        color: white; 
+                        border-radius: 10px; ">
+                    <span>
+                        <i class="bi bi-credit-card" style="font-size: 30px;"></i>
+                    </span>
+                </button>
+            </div>
+            
+
+        </div>
+        <div class="container text-center" style="color: rgb(0, 0, 0);font-weight: 700;font-size: 20px;">
+          Clicca il pacchetto che vuoi aprire !
+        </div>
+    </div>
+
+    
+<!-- modal per la selezione della somma di denaro da aggiungere -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ff5733; color: white;">
+                <h1 class="modal-title fs-5">Acquista i tuoi super-crediti </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container" id="payment">
+                    <div id="warning_Err" style="color: red;"></div>
+                    <form class="row g-3">
+                        <div class="text-center col-md-12">
+                            <label for="customRange2" class="form-label">
+
+                                <i class="bi bi-cash-stack" style="font-size: 30px; color: #4CAF50; "></i>
+                                
+                            </label>
+                            <input id="selected_Credit" type="range" class="form-range" name="amountRange" min="0" max="100" value="0"
+                                oninput="this.form.amountInput.value=this.value" />
+                            <input type="number" name="amountInput" min="0" max="100" value="0"
+                                oninput="this.form.amountRange.value=this.value" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer" style="background-color: #2f373e;">
+        
+                <button type="button" class="btn btn-success" onclick="form_crediti()">Acquista</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- pacchetti di carte da aprire  -->
+<div class="container" style="color: white;">
+    <div class="cont">
+        <div class="row" id="cont_Pack">
+            <div class="col"><img src="immagini/pacchetto1.png" class="cont_Img  " id="cont_Img_1" onclick="apri_pachetto()"></div>
+            
+            <div class="col"><img src="immagini/pacchetto2.png" class="cont_Img" id="cont_Img_2" onclick="apri_pachetto()"> </div>
+            
+            <div class="col"><img src="immagini/pachetto3.png" class="cont_Img" id="cont_Img_3" onclick="apri_pachetto()">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="card_Load">
+</div>
+
+<div class="container" id="cont_Card">
+    <!-- vengono mostrate le carte trovate nel pacchetto-->
+</div>
+
+
+
+
+    <script>
+        //imposta il nome dell'utente
+        document.getElementById("userNav").innerHTML += sessionStorage.getItem("loggedUser");
+        
+        //imposto il numero di crediti dell'utente
+        var credit = imposta_crediti();
+        document.getElementById("credit").innerHTML += credit + "  ";
+      
+        
+    </script>
+
+</body>
